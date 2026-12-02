@@ -21,7 +21,6 @@ if TYPE_CHECKING:
     from blackout.entities.player import Player
     from blackout.world.maze import Maze
 
-# Après 3 secondes sans voir le joueur, le monstre abandonne la poursuite.
 LOSE_SIGHT_DELAY = 3.0
 
 
@@ -47,7 +46,6 @@ def move_along_path(monster: Monster, dt: float) -> None:
     - multiplier par dt pour avancer à la même vitesse quel que soit le nombre d'images par seconde,
       https://gameprogrammingpatterns.com/game-loop.html
     """
-    # Pas de chemin : il reste sur place.
     if not monster.path:
         return
 
@@ -91,7 +89,6 @@ class PatrolState(MonsterState):
     """
 
     def __init__(self, rng: random.Random | None = None) -> None:
-        # Sans générateur donné, on en crée un nouveau (vrai hasard).
         self.rng = rng if rng is not None else random.Random()
 
     def update(
@@ -101,12 +98,10 @@ class PatrolState(MonsterState):
         if monster.can_see(player, maze):
             return ChaseState(self.rng)
 
-        # Arrivé au bout de son chemin : il choisit une nouvelle case et calcule le chemin avec A*.
         if not monster.path:
             monster_cell = (int(monster.x), int(monster.y))
             target = self.rng.choice(floor_cells(maze))
             monster.path = find_path(maze, monster_cell, target)
-            # On retire la première case du chemin parce que le monstre est déjà dessus.
             if monster.path and monster.path[0] == monster_cell:
                 monster.path.pop(0)
 
@@ -126,9 +121,7 @@ class ChaseState(MonsterState):
     def __init__(self, rng: random.Random | None = None) -> None:
         # Retient la case du joueur au dernier calcul, None au départ parce qu'on n'a encore jamais calculé de chemin.
         self.player_cell: tuple[int, int] | None = None
-        # Chronomètre : temps passé sans voir le joueur, en secondes.
         self.time_unseen = 0.0
-        # Gardé pour le redonner à la patrouille quand il abandonne.
         self.rng = rng
 
     def update(
@@ -136,12 +129,10 @@ class ChaseState(MonsterState):
     ) -> MonsterState:
         """Recalcule le chemin si besoin et avance, ou repasse en patrouille après 3 s sans voir le joueur."""
         if monster.can_see(player, maze):
-            # Il le voit : on remet le chronomètre à zéro.
             self.time_unseen = 0.0
         else:
             self.time_unseen += dt
             if self.time_unseen > LOSE_SIGHT_DELAY:
-                # Il l'a perdu : il oublie le chemin vers le joueur et repart en patrouille.
                 monster.path = []
                 return PatrolState(self.rng)
 
