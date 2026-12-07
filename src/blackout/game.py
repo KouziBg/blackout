@@ -4,13 +4,25 @@
 from enum import Enum, auto
 
 import pygame
+import math 
 
 from blackout import config
+
 from blackout.ai.states import ChaseState  # état où le monstre court après le joueur (Noham)
+
+from blackout.engine.raycaster import render_walls 
+from blackout.engine.sprites import render_sprites
 from blackout.entities.monster import Monster  # classe du monstre : position, vitesse, état, chemin (Noham)
 from blackout.entities.player import Player #classe du joueur
+
+from blackout.ui.menus import draw_menu 
+from blackout.ui.hud import draw_hud
 from blackout.ui.minimap import draw_minimap #fonction qui dessine la carte 
-from blackout.world.maze import Maze #classe du labyrinthe
+from blackout.world.level import Level 
+
+DEFEAT_DISTANCE = 0.5
+NB_ETAGES = 3 
+NB_FUSIBLES = 3 
 
 
 class GameState(Enum):
@@ -32,11 +44,21 @@ class Game:
         self.state = GameState.PLAYING
         self.running = True
         
-        self.maze = Maze.from_file(config.TEST_MAP)  #charge la carte de test
-        self.player = Player(1.5, 1.5)     #joueur au centtre de la case (1, 1)
-        # on crée le monstre au centre de la case (7, 7), loin du joueur, et il commence en poursuite (Noham)
-        self.monster = Monster(7.5, 7.5, ChaseState())
+        self.start_level(1); 
     
+
+    def start_level(self, numero: int) -> None: 
+        self.numero = numero 
+        self.level = Level.create(numero)
+        self.maze = self.level.maze
+        self.fuses = 0
+
+        start_x, start_y = self.level.start 
+        self.player = Player(start_x + 0.5, start_y + 0.5)
+
+        monster_x, monster_y = self.level.monster_start 
+        self.monster = Monster(monster_x + 0.5, monster_y + 0.5)
+
 
 
     def run(self) -> None:
@@ -53,11 +75,21 @@ class Game:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
-            elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-                self.running = False
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE: 
+                    self.running = False
+                elif event.key == pygame.K_RETURN and self.state in (GameState.VICTORY, GameState.DEFEAT):
+                    self.start_level(1) 
+                    self.state = GameState.PLAYING
+
+
+
 
     def update(self, dt: float) -> None:
         """Avance la logique du jeu de dt secondes."""
+
+        if self.state != GameState.PLAYING: 
+            return 
 
         keys = pygame.key.get_pressed() # on recupere les touches du clavier
 
@@ -77,10 +109,41 @@ class Game:
         # le monstre bouge après le joueur, pour viser sa position de cette image (Noham)
         self.monster.update(self.player, self.maze, dt)
 
+        #case actuelle du joueur
+        case = (int(self.player.x), int(self.player.y))
+
+        # ramasser un fusible
+        if case in self.level.items:
+            self.level.items.remove(case)
+            self.fuses += 1
+
+        # sortie : possible seulement avec les 3 fusibles
+        if self.fuses == NB_FUSIBLES and case == tuple(self.level.exit):
+            if self.numero >= NB_ETAGES:
+                self.state = GameState.VICTORY
+            else:
+                self.start_level(self.numero + 1)
+            return
+
+        # défaite si le monstre est à moins de 0,5 case du joueur
+        distance = math.hypot(self.monster.x - self.player.x, self.monster.y - self.player.y)
+        if distance < DEFEAT_DISTANCE:
+            self.state = GameState.DEFEAT
+
+
     def draw(self) -> None:
         """Dessine l'image basse résolution, puis l'agrandit dans la fenêtre."""
         self.frame.fill((0, 0, 0))
-        #render_walls(self.frame, self.maze, self.player)
-        draw_minimap(self.frame, self.maze, self.player, self.monster)
+
+        if self.state == GameState.VICTORY: 
+            draw_menu(self.frame, "VICTOIRE", ["Appuie sur Entrée pour rejouer"])
+        elif self.state == GameState.DEFEAT: 
+            draw_menu(self.frame, "DEFAITE", ["Appuie sur Entrée pour rejouer"])
+        else: 
+            depth = render_walls(self.frame, self.maze, self.player)
+            render_sprites(self.frame, self.player, depth, self.monster, self.level.items) 
+            draw_minimap(self.frame, self.maze, self.player, self.monster)
+            draw_hud(self.frame, self.fuses, self.numero)
+
         pygame.transform.scale(self.frame, self.window.get_size(), self.window)
         pygame.display.flip()
