@@ -1,4 +1,4 @@
-"""Tests de find_path. Noham ajoute les siens ici.
+"""Tests de find_path.
 
 FakeMaze évite d'attendre Maze : find_path n'utilise que neighbours().
 """
