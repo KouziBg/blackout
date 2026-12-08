@@ -14,6 +14,7 @@ from blackout.engine.raycaster import render_walls
 from blackout.engine.sprites import render_sprites
 from blackout.entities.monster import Monster  # classe du monstre : position, vitesse, état, chemin (Noham)
 from blackout.entities.player import Player #classe du joueur
+from blackout.engine.raycaster import render_walls
 
 from blackout.ui.menus import draw_menu 
 from blackout.ui.hud import draw_hud
