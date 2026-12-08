@@ -151,12 +151,3 @@ class ChaseState(MonsterState):
         move_along_path(monster, dt)
 
         return self
-
-
-class SearchState(MonsterState):
-    """Le monstre fouille la dernière position connue du joueur."""
-
-    def update(
-        self, monster: Monster, player: Player, maze: Maze, dt: float
-    ) -> MonsterState:
-        raise NotImplementedError
