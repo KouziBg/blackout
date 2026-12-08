@@ -9,6 +9,7 @@ import math
 from blackout import config
 
 from blackout.ai.states import ChaseState, PatrolState  # état où le monstre court après le joueur (Noham)
+from blackout.engine.sprites import Sprite, image_fusible, image_monstre, render_sprites
 from blackout.entities.monster import Monster  # classe du monstre : position, vitesse, état, chemin (Noham)
 from blackout.entities.player import Player #classe du joueur
 from blackout.engine.raycaster import render_walls
@@ -41,6 +42,8 @@ class Game:
         self.clock = pygame.time.Clock()
         self.state = GameState.PLAYING
         self.running = True
+        self.image_monstre = image_monstre()
+        self.image_fusible = image_fusible()
         
         self.start_level(1); 
     
@@ -139,6 +142,9 @@ class Game:
             draw_menu(self.frame, "DEFAITE", ["Appuie sur Entrée pour rejouer"])
         else: 
             depth = render_walls(self.frame, self.maze, self.player)
+            sprites = [Sprite(x + 0.5, y + 0.5, self.image_fusible, 0.3) for (x, y) in self.level.items]
+            sprites.append(Sprite(self.monster.x, self.monster.y, self.image_monstre, 0.9))
+            render_sprites(self.frame, sprites, self.player, depth)
             draw_minimap(self.frame, self.maze, self.player, self.monster)
             draw_hud(self.frame, self.fuses, NB_FUSIBLES, self.numero)
 
