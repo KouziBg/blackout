@@ -7,7 +7,6 @@ from enum import Enum, auto
 
 class ItemKind(Enum):
     FUSE = auto()
-    BATTERY = auto()
 
 
 @dataclass(frozen=True)
