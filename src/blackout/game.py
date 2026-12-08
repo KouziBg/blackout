@@ -8,7 +8,7 @@ import math
 
 from blackout import config
 
-from blackout.ai.states import ChaseState, PatrolState  # état où le monstre court après le joueur (Noham)
+from blackout.ai.states import PatrolState  # état où le monstre court après le joueur (Noham)
 from blackout.engine.sprites import Sprite, image_fusible, image_monstre, render_sprites
 from blackout.entities.monster import Monster  # classe du monstre : position, vitesse, état, chemin (Noham)
 from blackout.entities.player import Player #classe du joueur
@@ -25,7 +25,6 @@ NB_FUSIBLES = 3
 
 
 class GameState(Enum):
-    MENU = auto()
     PLAYING = auto()
     VICTORY = auto()
     DEFEAT = auto()
