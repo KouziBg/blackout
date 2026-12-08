@@ -5,8 +5,6 @@ from pathlib import Path
 
 ASSETS_DIR = Path(__file__).parent / "assets"
 MAPS_DIR = ASSETS_DIR / "maps"
-TEXTURES_DIR = ASSETS_DIR / "textures"
-SOUNDS_DIR = ASSETS_DIR / "sounds"
 TEST_MAP = MAPS_DIR / "test.txt"
 
 TITLE = "Blackout"
