@@ -34,7 +34,7 @@ La logique du jeu ne dépend jamais de l'affichage.
 | `engine/raycaster.py` | Dessin des murs | `render_walls` |
 | `engine/sprites.py` | Dessin des sprites | `Sprite`, `render_sprites` |
 | `ui/minimap.py` | Mini-carte | `draw_minimap` |
-| `ui/hud.py` | Batterie et fusibles | `draw_hud` |
+| `ui/hud.py` | Fusibles et étage | `draw_hud` |
 | `ui/menus.py` | Menus et écrans de fin | `draw_menu` |
 
 `cast_ray` est dans `world/` car le rendu et la détection du joueur par le
