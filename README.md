@@ -10,6 +10,15 @@ plus difficiles.
 Le labyrinthe est une grille 2D et la fausse 3D est calculée par raycasting. Le
 raycaster est écrit par le groupe, sans moteur 3D.
 
+## Lancement rapide
+
+- Windows : double-clic sur `lancer.bat`.
+- Mac ou Linux : `bash lancer.command` dans un terminal ouvert dans ce dossier. Sur Mac,
+  un double-clic marche aussi après `chmod +x lancer.command`.
+
+La première fois, le lanceur installe le jeu dans un environnement `.venv`, puis il
+lance Blackout. Il faut Python 3.10 ou plus.
+
 ## Installation
 
 Il faut Python 3.10 ou plus.
