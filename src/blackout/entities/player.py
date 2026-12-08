@@ -5,6 +5,7 @@ import math
 from dataclasses import dataclass
 
 from blackout.world.maze import Maze
+from blackout import config
 
 
 @dataclass
@@ -21,13 +22,22 @@ class Player:
         Le joueur glisse le long des murs : x et y sont testés séparément.
         """
 
-        nouveau_x = self.x + math.cos(self.angle) * distance   #le nouveau x quon a apres le deplacement 
-        nouveau_y = self.y + math.sin(self.angle) * distance   #le nouveau y quon a apres le deplacement 
+        dx = math.cos(self.angle) * distance
+        dy = math.sin(self.angle) * distance
 
-        if not maze.is_wall(int(nouveau_x), int(self.y)): # on regarde si case du nouveau x c un mur ? 
+
+        nouveau_x = self.x + dx   #le nouveau x quon a apres le deplacement 
+        nouveau_y = self.y + dy   #le nouveau y quon a apres le deplacement 
+
+        
+
+        marge_x = config.PLAYER_RADIUS if dx > 0 else -config.PLAYER_RADIUS
+        marge_y = config.PLAYER_RADIUS if dy > 0 else -config.PLAYER_RADIUS
+
+        if not maze.is_wall(math.floor(nouveau_x + marge_x), math.floor(self.y)): # on regarde si case du nouveau x c un mur ? 
             self.x = nouveau_x      #si ce n'est pas un mur, on accepte le nouveau x
 
-        if not maze.is_wall(int(self.x), int(nouveau_y)): # on regarde si case du nouveau y c un mur ?
+        if not maze.is_wall(math.floor(self.x), math.floor(nouveau_y + marge_y)): # on regarde si case du nouveau y c un mur ?
             self.y = nouveau_y     #si ce n'est pas un mur, on accepte le nouveau y
 
 
