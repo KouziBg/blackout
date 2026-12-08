@@ -1,3 +1,4 @@
+# Auteur : Noham
 """Tests du monstre : vision (can_see), patrouille, poursuite et changements d'état.
 
 cast_ray est remplacé par un faux rayon pour ne tester que le code du monstre.
