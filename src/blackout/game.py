@@ -9,8 +9,6 @@ import math
 from blackout import config
 
 from blackout.ai.states import ChaseState  # état où le monstre court après le joueur (Noham)
-
-from blackout.engine.raycaster import render_walls 
 from blackout.engine.sprites import render_sprites
 from blackout.entities.monster import Monster  # classe du monstre : position, vitesse, état, chemin (Noham)
 from blackout.entities.player import Player #classe du joueur
