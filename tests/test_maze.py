@@ -1,4 +1,4 @@
-"""Tests de Maze. Maximilien ajoute les siens ici."""
+"""Tests de Maze."""
 
 import pytest
 
