@@ -1,4 +1,3 @@
-# Auteur : Hamza
 """Dessin du monstre et des objets dans la vue 3D."""
 
 import math
