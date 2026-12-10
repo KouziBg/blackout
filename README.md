@@ -41,6 +41,7 @@ python -m blackout
 | S ou flèche bas | Reculer |
 | Q ou flèche gauche | Tourner à gauche |
 | D ou flèche droite | Tourner à droite |
+| Entrée | Rejouer depuis l'étage 1 après une victoire ou une défaite |
 | Échap | Quitter |
 
 Pour lancer les tests :
